@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="vi"> <head> <meta 
+charset="UTF-8"> <meta name="viewport" 
+content="width=device-width, 
+initial-scale=1.0"> <title>Shop Tool 
+Online</title><style> body 
+{font-family:Arial;background:#f2f2f2;margin:0} 
+header 
+{background:#ff5722;color:#fff;padding:20px;text-align:center} 
+header h1{font-size:22px;margin:0} header 
+p{font-size:14px;margin-top:5px} nav 
+{background:#333;padding:8px;text-align:center} 
+nav a {color:#fff;margin:0 
+10px;text-decoration:none;font-weight:bold;font-size:14px} 
+.container 
+{max-width:1100px;margin:auto;padding:15px} 
+.products 
+{display:grid;grid-template-columns:1fr;gap:15px} 
+.product 
+{background:#fff;padding:15px;border-radius:15px;text-align:center;box-shadow:0 
+4px 10px rgba(0,0,0,0.1)} .product 
+h3{font-size:18px;margin:10px 0} .product 
+p{font-size:15px;color:#444} .button 
+{background:#ff5722;color:#fff;padding:12px;border-radius:30px;text-decoration:none;display:inline-block;margin-top:10px;cursor:pointer;width:100%;font-size:16px} 
+footer 
+{background:#333;color:#fff;text-align:center;padding:15px;margin-top:20px;font-size:14px} 
+input,button 
+{padding:10px;width:95%;margin-top:8px;font-size:15px;border-radius:8px;border:1px 
+solid #ccc} @media (min-width:768px){
+  .products{grid-template-columns:repeat(3,1fr)} 
+  header h1{font-size:28px}
+}
+</style></head><body><header> <h1>SHOP TOOL 
+ONLINE</h1> <p>Uy tín - Giá rẻ - Hỗ trợ 
+nhanh</p> </header><nav> <a href="#">Trang 
+chủ</a> <a href="#">Sản phẩm</a> <a 
+href="#">Liên hệ</a> </nav><div 
+class="container"> <h2 
+style="text-align:center">Sản phẩm nổi 
+bật</h2><div class="products"> <div 
+class="product"> <h3>Tạo link bio</h3> <p>Giá: 
+30.000đ</p> <a class="button" 
+onclick="openBuy('LINKBIO',30000)">Mua 
+ngay</a> </div><div class="product"> <h3>Tut 
+Dame TikTok</h3> <p>Giá: 90.000đ</p> <a 
+class="button" 
+onclick="openBuy('TUTDAME',90000)">Mua 
+ngay</a> </div><div class="product"> <h3>Tạo 
+web riêng</h3> <p>Giá: 90.000đ</p> <a 
+class="button" 
+onclick="openBuy('TAOWEB',90000)">Mua ngay</a> 
+</div> </div> </div><footer> © 2025 - Shop 
+Tool Online | Hotline: 0328286347 
+</footer><!-- BOX THANH TOÁN --><div 
+id="buyBox" 
+style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:999"> 
+<div 
+style="background:#fff;width:90%;max-width:350px;margin:80px 
+auto;padding:20px;border-radius:10px;text-align:center"><h3>Thanh 
+toán QR</h3><input id="customer" 
+placeholder="Tên người mua"><p>Giá: <b 
+id="price">0</b> đ</p><input type="number" 
+id="qty" value="1" min="1" 
+oninput="tinhTien()"><p>Tổng tiền: <b 
+id="total">0</b> đ</p><p>Nội dung CK: <b 
+id="note"></b></p><img src="file:///storage/emulated/0/Download/pr.jpg" 
+width="200"><br><br> <button 
+onclick="daThanhToan()">Tôi đã thanh 
+toán</button><br><br> <button 
+onclick="closeBuy()">Đóng</button> </div> 
+</div><script> let maSP = ""; let giaSP = 0; 
+function openBuy(ma, gia) {
+  maSP = ma; giaSP = gia; 
+  document.getElementById('buyBox').style.display 
+  = 'block'; 
+  document.getElementById('price').innerText = 
+  gia; tinhTien();
+}
+function closeBuy() { 
+  document.getElementById('buyBox').style.display 
+  = 'none';
+}
+function tinhTien() { let qty = 
+  document.getElementById('qty').value; let 
+  name = 
+  document.getElementById('customer').value || 
+  'KH'; let total = qty * giaSP; 
+  document.getElementById('total').innerText = 
+  total; 
+  document.getElementById('note').innerText = 
+  maSP + '-' + qty + '-' + name;
+}
+function daThanhToan() { let note = 
+  document.getElementById('note').innerText; 
+  window.location.href = 
+  'https://zalo.me/0328286347?text=Em%20da%20thanh%20toan%20don%20' 
+  + note;
+}
+</script></body>
+</html>
